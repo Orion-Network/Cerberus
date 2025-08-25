@@ -17,7 +17,7 @@ public class CerberusNode {
 
     static {
         cerberusNode.addListener(PlayerChatEvent.class, event -> {
-            Optional<Sanction> mute = PlayerManager.getPlayerSanction(event.getPlayer()).isMuted();
+            Optional<Sanction> mute = PlayerManager.getPlayerSanction(event.getPlayer().getUsername()).isMuted();
             if(mute.isPresent()) {
                 event.setCancelled(true);
                 event.getPlayer().sendMessage("You are muted.");
@@ -29,7 +29,7 @@ public class CerberusNode {
             if(!PlayerManager.isPlayerAllowed(event.getPlayer().getUsername())) {
                 event.getPlayer().kick("You are not allowed to join this server.");
             }
-            Optional<Sanction> ban = PlayerManager.getPlayerSanction(event.getPlayer()).isBanned();
+            Optional<Sanction> ban = PlayerManager.getPlayerSanction(event.getPlayer().getUsername()).isBanned();
             ban.ifPresent(sanction -> {
                 event.getPlayer().kick("You are banned.\nReason: " + sanction.reason());
             });

@@ -18,8 +18,8 @@ public class PlayerManager {
         return playerFilter.isAllowed(username);
     }
 
-    public static SanctionPlayer getPlayerSanction(Player player) {
-        return playerSanction.computeIfAbsent(player.getUsername(), p -> new SanctionPlayer());
+    public static SanctionPlayer getPlayerSanction(String username) {
+        return playerSanction.computeIfAbsent(username, p -> new SanctionPlayer());
     }
 
     public static void printPlayers() {

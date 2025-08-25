@@ -9,6 +9,7 @@ import net.minestom.server.MinecraftServer;
 import net.minestom.server.command.builder.Command;
 import net.minestom.server.command.builder.arguments.ArgumentStringArray;
 import net.minestom.server.command.builder.arguments.ArgumentType;
+import net.minestom.server.command.builder.arguments.ArgumentWord;
 import net.minestom.server.command.builder.arguments.minecraft.ArgumentEntity;
 import net.minestom.server.command.builder.arguments.number.ArgumentLong;
 import net.minestom.server.entity.Player;
@@ -20,45 +21,43 @@ public class BanCommand extends Command {
             sender.sendMessage("Ban command executed.");
         });
 
-        ArgumentEntity targetArg = new ArgumentEntity("target").onlyPlayers(true);
+        ArgumentWord playerNameArg = new ArgumentWord("playerName");
         ArgumentLong durationArg = ArgumentType.Long("duration");
         ArgumentStringArray reasonArg = ArgumentType.StringArray("reason");
 
         addSyntax((sender, context) -> {
-            final Player player = MinecraftServer.getConnectionManager()
-                    .findOnlinePlayer(context.get(targetArg)
-                            .findFirstPlayer(sender)
-                            .getUsername());
+            String playerName = context.get("playerName");
             String reason = "No reason provided";
-            PlayerManager.getPlayerSanction(player).addSanction(new PermanentBan(reason) );
-            player.kick("You have been permanently banned. Reason: " + reason);
-        }, targetArg);
+            PlayerManager.getPlayerSanction(playerName).addSanction(new PermanentBan(reason) );
+            final Player player = MinecraftServer.getConnectionManager().getOnlinePlayerByUsername(playerName);
+            if(player != null)
+                player.kick("You have been permanently banned. Reason: " + reason);
+        }, playerNameArg);
 
         addConditionalSyntax((sender, commandString) -> {
             if(commandString == null) return true;
             return Long.parseLong(commandString.split(" ")[2]) > 0;
         }, (sender, context) -> {
-            final Player player = MinecraftServer.getConnectionManager()
-                    .findOnlinePlayer(context.get(targetArg)
-                            .findFirstPlayer(sender)
-                            .getUsername());
+            String playerName = context.get("playerName");
             long duration = context.get(durationArg);
             String[] reasonList = context.get(reasonArg);
             String reason = String.join(" ", reasonList);
-            PlayerManager.getPlayerSanction(player).addSanction(new TimedBan(reason, duration) );
-            player.kick("You have been banned for " + duration + " milliseconds. Reason: " + reason);
+            PlayerManager.getPlayerSanction(playerName).addSanction(new TimedBan(reason, duration) );
+            final Player player = MinecraftServer.getConnectionManager().getOnlinePlayerByUsername(playerName);
+            if(player != null)
+                player.kick("You have been banned for " + duration + " milliseconds. Reason: " + reason);
 
-        }, targetArg, durationArg, reasonArg);
+        }, playerNameArg, durationArg, reasonArg);
 
         addSyntax((sender, context) -> {
-            final Player player = MinecraftServer.getConnectionManager()
-                    .findOnlinePlayer(context.get(targetArg)
-                            .findFirstPlayer(sender)
-                            .getUsername());
+            String playerName = context.get("playerName");
             String[] reasonList = context.get(reasonArg);
             String reason = String.join(" ", reasonList);
-            PlayerManager.getPlayerSanction(player).addSanction(new PermanentBan(reason) );
-            player.kick("You have been permanently banned. Reason: " + reason);
-        }, targetArg, reasonArg);
+            PlayerManager.getPlayerSanction(playerName).addSanction(new PermanentBan(reason) );
+            final Player player = MinecraftServer.getConnectionManager().getOnlinePlayerByUsername(playerName);
+            if(player != null) {
+                player.kick("You have been permanently banned. Reason: " + reason);
+            }
+        }, playerNameArg, reasonArg);
     }
 }
