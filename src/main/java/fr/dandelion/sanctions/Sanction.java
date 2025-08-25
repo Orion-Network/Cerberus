@@ -15,6 +15,10 @@ public abstract class Sanction {
         this.sanctionDate = sanctionDate;
     }
 
+    public String displayString() {
+        return "[" + getSanctionType() + "] " + reason() + " (ID: " + sanctionId + ", Date: " + sanctionDate + ")";
+    }
+
     public abstract String reason();
     public abstract boolean isSanctionActive();
     public abstract SanctionType getSanctionType();

@@ -16,6 +16,10 @@ public class SanctionPlayer {
         sanctions.add(sanction);
     }
 
+    public boolean hasSanction(String uuid) {
+        return sanctions.stream().anyMatch(s -> s.getSanctionId().equals(UUID.fromString(uuid)));
+    }
+
     public void removeSanction(String uuid) {
         sanctions.removeIf(s -> s.getSanctionId().equals(UUID.fromString(uuid)));
     }
