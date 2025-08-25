@@ -29,6 +29,12 @@ public class TimedBan extends Sanction implements Timed {
     }
 
     @Override
+    public long getRemainingTimeMillis() {
+        long remaining = endDate.getTime() - System.currentTimeMillis();
+        return Math.max(remaining, 0);
+    }
+
+    @Override
     public boolean endDatePassed() {
         return new Date().after(endDate);
     }
