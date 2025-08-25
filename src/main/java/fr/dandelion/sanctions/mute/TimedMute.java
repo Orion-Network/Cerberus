@@ -4,17 +4,20 @@ import fr.dandelion.sanctions.Sanction;
 import fr.dandelion.sanctions.Timed;
 
 import java.util.Date;
+import java.util.UUID;
 
 public class TimedMute extends Sanction implements Timed {
     private final String reason;
     private final Date endDate;
 
-    public TimedMute(String reason, Date endDate) {
+    public TimedMute(UUID sanctionId, Date sanctionDate, String reason, Date endDate) {
+        super(sanctionId, sanctionDate);
         this.reason = reason;
         this.endDate = endDate;
     }
 
     public TimedMute(String reason, long durationMillis) {
+        super(UUID.randomUUID(), new Date());
         this.reason = reason;
         this.endDate = new Date(System.currentTimeMillis() + durationMillis);
     }

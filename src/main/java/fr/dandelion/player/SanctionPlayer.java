@@ -6,6 +6,7 @@ import lombok.Getter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Getter
 public class SanctionPlayer {
@@ -13,6 +14,10 @@ public class SanctionPlayer {
 
     public void addSanction(Sanction sanction) {
         sanctions.add(sanction);
+    }
+
+    public void removeSanction(String uuid) {
+        sanctions.removeIf(s -> s.getSanctionId().equals(UUID.fromString(uuid)));
     }
 
     public List<Sanction> getSanctionsOf(Sanction.SanctionType sanctionType) {

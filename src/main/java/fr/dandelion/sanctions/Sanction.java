@@ -1,6 +1,20 @@
 package fr.dandelion.sanctions;
 
+import lombok.Getter;
+
+import java.util.Date;
+import java.util.UUID;
+
+@Getter
 public abstract class Sanction {
+    private final UUID sanctionId;
+    private final Date sanctionDate;
+
+    public Sanction(UUID sanctionId, Date sanctionDate) {
+        this.sanctionId = sanctionId;
+        this.sanctionDate = sanctionDate;
+    }
+
     public abstract String reason();
     public abstract boolean isSanctionActive();
     public abstract SanctionType getSanctionType();
