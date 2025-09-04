@@ -13,9 +13,11 @@ import net.minestom.server.event.trait.PlayerEvent;
 public class Cerberus {
     public static void setup(EventNode<Event> eventNode) {
         eventNode.addChild(CerberusNode.cerberusNode);
+    }
 
-        MinecraftServer.getCommandManager().register(new MuteCommand());
+    public static void setupCommands() {
         MinecraftServer.getCommandManager().register(new BanCommand());
+        MinecraftServer.getCommandManager().register(new MuteCommand());
         MinecraftServer.getCommandManager().register(new PardonCommand());
         MinecraftServer.getCommandManager().register(new SanctionCommand());
     }

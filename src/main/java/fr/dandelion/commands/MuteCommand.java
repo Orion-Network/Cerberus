@@ -1,5 +1,6 @@
 package fr.dandelion.commands;
 
+import fr.dandelion.Utils;
 import fr.dandelion.manager.PlayerManager;
 import fr.dandelion.sanctions.ban.PermanentBan;
 import fr.dandelion.sanctions.ban.TimedBan;
@@ -39,13 +40,13 @@ public class MuteCommand extends Command {
             return Long.parseLong(commandString.split(" ")[2]) > 0;
         }, (sender, context) -> {
             String playerName = context.get("playerName");
-            long duration = context.get(durationArg);
+            long duration = context.get(durationArg) * 1000;
             String[] reasonList = context.get(reasonArg);
             String reason = String.join(" ", reasonList);
             PlayerManager.getPlayerSanction(playerName).addSanction(new TimedMute(reason, duration) );
             final Player player = MinecraftServer.getConnectionManager().getOnlinePlayerByUsername(playerName);
             if(player != null)
-                player.sendMessage("You have been muted for " + duration + " milliseconds. Reason: " + reason);
+                player.sendMessage("You have been muted for " + Utils.millisToString(duration) + " milliseconds. Reason: " + reason);
 
         }, playerNameArg, durationArg, reasonArg);
 

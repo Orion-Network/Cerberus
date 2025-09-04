@@ -3,6 +3,8 @@ package fr.dandelion.commands;
 import fr.dandelion.manager.PlayerManager;
 import fr.dandelion.player.SanctionPlayer;
 import fr.dandelion.sanctions.Sanction;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
 import net.minestom.server.command.builder.Command;
 import net.minestom.server.command.builder.arguments.ArgumentWord;
 
@@ -20,7 +22,8 @@ public class SanctionCommand extends Command {
 
             SanctionPlayer sanctionPlayer = PlayerManager.getPlayerSanction(playerName);
             for(Sanction s : sanctionPlayer.getSanctions()) {
-                sender.sendMessage(s.displayString());
+                Component component = Component.text(s.displayString()).clickEvent(ClickEvent.suggestCommand("/pardon " + playerName + " " + s.getSanctionId()));
+                sender.sendMessage(component);
             }
         }, targetArg);
     }

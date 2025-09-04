@@ -16,7 +16,7 @@ public abstract class Sanction {
     }
 
     public String displayString() {
-        return "[" + getSanctionType() + "] " + reason() + " (ID: " + sanctionId + ", Date: " + sanctionDate + ")";
+        return "[" + getSanctionType() + "] " + reason() + " (ID: " + sanctionId + ", Until: " + sanctionDate + ")";
     }
 
     public abstract String reason();

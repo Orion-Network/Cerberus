@@ -69,6 +69,7 @@ public class Demo {
         }, TaskSchedule.tick(10), TaskSchedule.tick(10));
 
         Cerberus.setup(globalEventHandler);
+        Cerberus.setupCommands();
 
         PlayerManager.setPlayerFilter(new WhitelistFilter(Set.of("NEXOmega")));
 
